@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Invitación Cedric Elian</title>
+
+
+<style>
+
+/* ================================
+   CONFIGURACIÓN GENERAL
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+
+    margin: 0;
+    padding: 0;
+
+    background: #000;
+
+}
+
+.pagina {
+
+    position: relative;
+
+    width: 100%;
+    max-width: 943px;
+
+    margin: 0 auto;
+
+    line-height: 0;
+
+}
+
+.pagina img {
+
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+}
+
+
+/* ================================
+   PORTADA
+================================ */
+
+#portada {
+
+    display: block;
+
+}
+
+
+/*
+   ZONA PARA ABRIR EL SOBRE
+*/
+
+#abrirSobre {
+
+    position: absolute;
+
+    left: 4%;
+
+    top: 34%;
+
+    width: 92%;
+
+    height: 31%;
+
+    background: transparent;
+
+    border: none;
+
+    padding: 0;
+
+    cursor: pointer;
+
+    z-index: 10;
+
+}
+
+
+/* ================================
+   FLYER
+================================ */
+
+#flyer {
+
+    display: none;
+
+}
+
+
+/* ================================
+   BOTONES INVISIBLES
+================================ */
+
+.boton {
+
+    position: absolute;
+
+    display: block;
+
+    background: transparent;
+
+    border: none;
+
+    padding: 0;
+
+    margin: 0;
+
+    cursor: pointer;
+
+    z-index: 20;
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+
+/* ================================
+   ▶️ PLAY
+================================ */
+
+#play {
+
+    left: 5.5%;
+
+    top: 3.1%;
+
+    width: 9.5%;
+
+    height: 8%;
+
+}
+
+
+/* ================================
+   🟡 CONFIRMAR
+================================ */
+
+#confirmar {
+
+    left: 35%;
+
+    top: 72.5%;
+
+    width: 30%;
+
+    height: 3.1%;
+
+}
+
+
+/* ================================
+   📍 UBICACIÓN
+================================ */
+
+#ubicacion {
+
+    left: 49.2%;
+
+    top: 78.1%;
+
+    width: 3.2%;
+
+    height: 3.4%;
+
+}
+
+
+/* ================================
+   AUDIO
+================================ */
+
+audio {
+
+    display: none;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     PORTADA
+================================================== -->
+
+<section
+    class="pagina"
+    id="portada"
+>
+
+    <img
+        src="portada.png"
+        alt="Portada de la invitación"
+    >
+
+
+    <!-- ZONA INVISIBLE DEL SOBRE -->
+
+    <button
+        id="abrirSobre"
+        aria-label="Abrir invitación"
+    ></button>
+
+</section>
+
+
+
+<!-- ==================================================
+     FLYER
+================================================== -->
+
+<section
+    class="pagina"
+    id="flyer"
+>
+
+    <!-- TU IMAGEN ORIGINAL -->
+
+    <img
+        src="invitacion.png"
+        alt="Invitación de Cedric Elian"
+    >
+
+
+    <!-- ==============================================
+         PLAY
+    ============================================== -->
+
+    <button
+        id="play"
+        class="boton"
+        aria-label="Reproducir música"
+    ></button>
+
+
+
+    <!-- ==============================================
+         WHATSAPP
+    ============================================== -->
+
+    <a
+        id="confirmar"
+        class="boton"
+
+        href="https://wa.me/50493948763?text=%F0%9F%8F%81Hola%20%F0%9F%8F%8E%EF%B8%8F%F0%9F%92%A8%20quiero%20confirmar%20mi%20asistencia%20al%20cumplea%C3%B1os%20de%20Cedric%20Elian.%F0%9F%8F%81"
+
+        target="_blank"
+
+        aria-label="Confirmar asistencia por WhatsApp"
+    ></a>
+
+
+
+    <!-- ==============================================
+         UBICACIÓN REAL
+    ============================================== -->
+
+    <a
+        id="ubicacion"
+        class="boton"
+
+        href="https://maps.apple.com/?ll=13.997946,-87.036530&q=El%20Portal%20SR"
+
+        target="_blank"
+
+        aria-label="Ver ubicación"
+    ></a>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     MÚSICA
+================================================== -->
+
+<audio
+    id="musica"
+    loop
+>
+
+    <source
+        src="musica.mp3"
+        type="audio/mpeg"
+    >
+
+</audio>
+
+
+
+<script>
+
+
+/* ================================================
+   ABRIR LA INVITACIÓN
+================================================ */
+
+document
+    .getElementById("abrirSobre")
+    .addEventListener("click", function () {
+
+
+        document
+            .getElementById("portada")
+            .style.display = "none";
+
+
+        document
+            .getElementById("flyer")
+            .style.display = "block";
+
+
+        window.scrollTo(0, 0);
+
+    });
+
+
+
+/* ================================================
+   MÚSICA
+================================================ */
+
+const musica =
+    document.getElementById("musica");
+
+
+const play =
+    document.getElementById("play");
+
+
+play.addEventListener("click", function () {
+
+
+    if (musica.paused) {
+
+        musica.play();
+
+    }
+
+    else {
+
+        musica.pause();
+
+    }
+
+});
+
+</script>
+
+
+</body>
+
+</html>
